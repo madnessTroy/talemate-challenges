@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SwitchTheme } from "./SwitchTheme";
-import { Bars3Icon, BugAntIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, BugAntIcon, UserIcon, PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { RainbowKitCustomConnectButton } from "~~/components/scaffold-eth";
 import { useOutsideClick, useTargetNetwork } from "~~/hooks/scaffold-eth";
 import { arbitrumNitro } from "~~/utils/scaffold-stylus/supportedChains";
@@ -20,6 +20,21 @@ export const menuLinks: HeaderMenuLink[] = [
   {
     label: "Home",
     href: "/",
+  },
+  {
+    label: "Portfolio",
+    href: "/portfolio",
+    icon: <UserIcon className="h-4 w-4" />,
+  },
+  {
+    label: "Multi-Send",
+    href: "/multi-send",
+    icon: <PaperAirplaneIcon className="h-4 w-4" />,
+  },
+  {
+    label: "Yield Tracker",
+    href: "/yield-tracker",
+    icon: <UserIcon className="h-4 w-4" />,
   },
   {
     label: "Debug Contracts",

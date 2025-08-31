@@ -28,6 +28,9 @@ use stylus_sdk::{
 /// Import OpenZeppelin Ownable functionality
 use openzeppelin_stylus::access::ownable::{self, IOwnable, Ownable};
 
+// Include the MultiSender module
+pub mod multi_sender;
+
 /// Error types for the contract
 #[derive(SolidityError, Debug)]
 pub enum Error {
@@ -149,6 +152,38 @@ impl YourContract {
     pub fn receive_ether(&self) {
         // This function allows the contract to receive ETH
         // The #[payable] attribute allows it to accept value
+    }
+
+    /// Portfolio-related view functions for batch reading optimization
+
+    /// Get user's portfolio summary (single call for multiple data points)
+    pub fn get_user_portfolio_summary(&self, user: Address) -> (U256, U256, bool) {
+        let greeting_count = self.user_greeting_counter(user);
+        let total_count = self.total_counter();
+        let is_premium = self.premium();
+
+        (greeting_count, total_count, is_premium)
+    }
+
+    /// Get multiple user stats in a single call (batch reading pattern)
+    pub fn get_multiple_user_stats(&self, users: Vec<Address>) -> Vec<U256> {
+        let mut user_stats = Vec::new();
+
+        for user in users {
+            let count = self.user_greeting_counter(user);
+            user_stats.push(count);
+        }
+
+        user_stats
+    }
+
+    /// Get contract state summary (single call for multiple state variables)
+    pub fn get_contract_summary(&self) -> (String, U256, bool) {
+        let greeting = self.greeting();
+        let total_counter = self.total_counter();
+        let premium_status = self.premium();
+
+        (greeting, total_counter, premium_status)
     }
 }
 
